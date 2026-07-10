@@ -1,0 +1,26 @@
+{% assign cat_slug = item.meta.category_slug | default: item.meta.primary_category | default: '' %}
+{% if item.meta.category_name != blank %}
+  {% assign cat_name = item.meta.category_name %}
+{% elsif cat_slug != blank %}
+  {% assign cat_name = cat_slug | replace: '-', ' ' | upcase %}
+{% endif %}
+
+<article class="postBox">
+  {% if cat_slug != blank %}
+    <ul class="post-categories">
+      <li><a href="{{ site.locale_prefix }}/category/{{ cat_slug }}">{{ cat_name }}</a></li>
+    </ul>
+  {% endif %}
+  <a href="{{ site.locale_prefix }}/{{ item.slug }}" title="{{ item.title | escape }}" class="thumb">
+    {% if item.cover_image %}
+      <img src="{{ item.cover_image }}" alt="" width="150" height="150" loading="lazy" />
+    {% endif %}
+  </a>
+  <h2>
+    <a href="{{ site.locale_prefix }}/{{ item.slug }}" title="{{ item.title | escape }}">{{ item.title }}</a>
+  </h2>
+  {% if item.excerpt %}
+    <p>{{ item.excerpt }}</p>
+  {% endif %}
+  <div class="socialMedia cinzaDegradeInverso socialMediaHome"></div>
+</article>

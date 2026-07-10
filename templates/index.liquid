@@ -1,0 +1,11 @@
+{% layout 'layouts/base' %}
+<section class="colConteudo">
+  {% for item in posts %}
+    {% include 'parts/post-box' %}
+  {% else %}
+    <p>Nenhum artigo publicado.</p>
+  {% endfor %}
+</section>
+<section class="sidebar">
+  {% include 'parts/sidebar' %}
+</section>

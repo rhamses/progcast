@@ -1,0 +1,105 @@
+{% layout 'layouts/base' %}
+
+{% if is_page %}
+  <div class="bgCinza">
+    <section class="colConteudo">
+      <article>
+        <h2>{{ post.title }}</h2>
+        <div class="postConteudo">
+          {% the_content %}
+        </div>
+      </article>
+    </section>
+    <section class="sidebar">
+      {% include 'parts/sidebar' %}
+    </section>
+  </div>
+{% else %}
+  {% assign cat_slug = post.meta.category_slug | default: post.meta.primary_category | default: '' %}
+  {% assign is_podcast = false %}
+  {% assign is_album_review = false %}
+  {% if cat_slug == 'progcast' %}
+    {% assign is_podcast = true %}
+  {% endif %}
+  {% if cat_slug == 'neo-partus' or cat_slug == 'terminus' or cat_slug == 'oblitus' %}
+    {% assign is_album_review = true %}
+  {% endif %}
+
+  <section class="colConteudo">
+    <article>
+      <div class="socialMediaSingle socialMedia cinzaDegradeInverso">
+        <div class="dateTime">
+          {{ post.published_at | post_date }} | Publicado em
+          {% if post.meta.category_name %}
+            {{ post.meta.category_name }}
+          {% else %}
+            {{ cat_slug | replace: '-', ' ' | capitalize }}
+          {% endif %}
+        </div>
+      </div>
+
+      <h2>{{ post.title }}</h2>
+      <br />
+
+      <div class="postConteudo">
+        {% if is_podcast %}
+          {% if post.cover_image %}
+            <img src="{{ post.cover_image }}" alt="" width="600" height="300" />
+            <br /><br />
+          {% endif %}
+          <h3>Saudações Proggers!</h3>
+          <p>
+            <strong>Sejam bem vindos a mais uma edição da sua dose semanal de Rock Progressivo</strong>
+          </p>
+        {% endif %}
+
+        {% the_content %}
+
+        {% if is_podcast %}
+          <p>Comentários, sugestões, correções e contato: <a href="mailto:contato@progcast.com.br">contato@progcast.com.br</a></p>
+          <p>Sigam-nos no Twitter <a href="https://www.twitter.com/progcastbr">@progcastbr</a></p>
+          <p>Curta a <a href="https://www.facebook.com/Progcast?ref=ts" target="_blank" rel="noopener">fanpage do Progcast no Facebook</a></p>
+          <p><strong><a href="/feed/podcast" target="_blank" rel="noopener">ASSINE NOSSO FEED AGORA</a></strong></p>
+        {% endif %}
+
+        {% if is_album_review %}
+          {% include 'parts/album-review' %}
+        {% endif %}
+      </div>
+
+      <div class="assinatura">
+        {% get_author post.id as author %}
+        {% if author %}
+          {% if author.image != blank %}
+            <img src="{{ author.image }}" alt="{{ author.name | escape }}" width="80" height="80" />
+          {% endif %}
+          <strong>{{ author.name }}</strong><br />
+          {% if author.description != blank %}
+            <p>{{ author.description }}</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </article>
+
+    <aside class="postRelacionado">
+      <h3>Veja Também</h3>
+      {% get_related_posts post.id, 4 as related %}
+      {% for item in related %}
+        <div class="itemRelacionado">
+          <a rel="external" href="{{ site.locale_prefix }}/{{ item.slug }}">
+            <div class="boxImg">
+              {% if item.cover_image %}
+                <img src="{{ item.cover_image }}" alt="" width="200" height="200" loading="lazy" />
+              {% endif %}
+            </div>
+            {{ item.title }}
+          </a>
+        </div>
+      {% endfor %}
+    </aside>
+  </section>
+
+  <section class="sidebar">
+    {% include 'parts/sidebar' %}
+  </section>
+{% endif %}

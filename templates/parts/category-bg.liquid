@@ -1,0 +1,31 @@
+{% comment %}
+  Mapeia categoria editorial → classe de background (body).
+  post.meta.category_slug / category_name vêm das taxonomias do post (injetadas pelo motor EdgePress).
+{% endcomment %}
+{% assign bg_class = 'default' %}
+{% assign cat_slug = '' %}
+
+{% if is_front_page %}
+  {% assign bg_class = 'default' %}
+{% elsif is_single or is_page %}
+  {% assign cat_slug = post.meta.category_slug | default: post.meta.primary_category | default: '' %}
+{% elsif is_archive %}
+  {% if route.taxonomy_slug != blank %}
+    {% assign cat_slug = route.taxonomy_slug %}
+  {% elsif route.params.slug != blank %}
+    {% assign cat_slug = route.params.slug %}
+  {% else %}
+    {% assign cat_slug = archive.title | downcase | replace: ' ', '-' %}
+  {% endif %}
+{% endif %}
+
+{% case cat_slug %}
+  {% when 'neo-partus' %}{% assign bg_class = 'neopartus' %}
+  {% when 'imago' %}{% assign bg_class = 'imago' %}
+  {% when 'diffidentia' %}{% assign bg_class = 'diffidentia' %}
+  {% when 'oblitus' %}{% assign bg_class = 'oblitus' %}
+  {% when 'terminus' %}{% assign bg_class = 'terminus' %}
+  {% when 'visum' %}{% assign bg_class = 'visum' %}
+  {% when 'progcast' %}{% assign bg_class = 'progcast' %}
+  {% when 'commentum' %}{% assign bg_class = 'commentum' %}
+{% endcase %}

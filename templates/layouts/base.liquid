@@ -1,0 +1,31 @@
+{% comment %}
+  Layout base — Progcast (migrado do tema WordPress)
+{% endcomment %}
+{% include 'parts/category-bg' %}
+<!doctype html>
+<html {% html_attrs %}>
+  <head>
+    {% seo_head %}
+    {% theme_styles %}
+    <link rel="stylesheet" href="{{ 'content-compat.css' | asset }}" />
+  </head>
+  <body class="{{ bg_class }}{% if is_single %} single{% endif %}{% if is_front_page %} home{% endif %}{% if is_archive %} category{% endif %} {{ body_class }}">
+    <div id="master">
+      <div id="geral">
+        {% include 'parts/header' %}
+
+        {% if is_single %}
+          {% page_content %}
+        {% else %}
+          <section class="bgHome">
+            {% page_content %}
+          </section>
+        {% endif %}
+
+        <div class="rodapeBanner" aria-hidden="true"></div>
+        {% include 'parts/footer' %}
+      </div>
+    </div>
+    {% scripts_footer %}
+  </body>
+</html>

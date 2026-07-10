@@ -1,0 +1,4 @@
+node_modules/
+*.tar.gz
+missing-r2-*.json
+.DS_Store

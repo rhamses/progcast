@@ -1,0 +1,24 @@
+{
+  "name": "Progcast",
+  "slug": "progcast",
+  "version": "2.0.0",
+  "engine": "liquid",
+  "supports": [
+    "home",
+    "single",
+    "page",
+    "archive",
+    "taxonomy",
+    "search",
+    "404"
+  ],
+  "home_list_posts": true,
+  "layout": "layouts/base",
+  "templates": {
+    "404": "404",
+    "index": "index",
+    "search": "search",
+    "archive": "archive"
+  },
+  "assets_dir": "assets"
+}

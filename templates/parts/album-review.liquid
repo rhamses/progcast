@@ -1,0 +1,84 @@
+{% comment %}
+  Bloco de review de álbum (Neo Partus, Terminus, Oblitus).
+  Meta CMS: video, tracklist, lineup, nota (0–5)
+{% endcomment %}
+{% assign video_url = post.meta.video | default: '' %}
+{% assign video_id = '' %}
+{% if video_url contains 'youtu.be/' %}
+  {% assign video_id = video_url | split: 'youtu.be/' | last | split: '?' | first %}
+{% elsif video_url contains 'v=' %}
+  {% assign video_id = video_url | split: 'v=' | last | split: '&' | first %}
+{% elsif video_url contains 'embed/' %}
+  {% assign video_id = video_url | split: 'embed/' | last | split: '?' | first %}
+{% endif %}
+
+{% assign title_parts = post.title | split: '–' %}
+{% if title_parts.size < 2 %}
+  {% assign title_parts = post.title | split: '-' %}
+{% endif %}
+{% assign album_title = title_parts[1] | default: post.title | strip %}
+{% assign artist_name = title_parts[0] | default: '' | strip %}
+{% assign nota = post.meta.nota | default: '0' | plus: 0 %}
+
+{% if video_id != '' %}
+  <iframe
+    width="598"
+    height="315"
+    src="https://www.youtube.com/embed/{{ video_id }}"
+    frameborder="0"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+{% endif %}
+
+<div class="albumDetails">
+  <div class="bgRadial">
+    <div class="albumBody elementoBorda2">
+      <div
+        class="headerAlbum elementoBorda2"
+        {% if post.cover_image %}style="background-image:url({{ post.cover_image }}); background-position:center -250px;"{% endif %}
+      >
+        <div class="headerNoiseCover">
+          <div class="coverAlbum">
+            {% if post.cover_image %}
+              <img
+                src="{{ post.cover_image }}"
+                alt="{{ album_title | escape }}"
+                width="130"
+                height="130"
+                class="elementoBorda2"
+              />
+            {% endif %}
+          </div>
+          <div class="tituloAlbum">
+            <h3>
+              {{ album_title }}
+              {% if artist_name != '' %}
+                <small>{{ artist_name }}</small>
+              {% endif %}
+            </h3>
+            <div class="nota">
+              {% for i in (1..nota) %}
+                <span class="notaAlbum">{{ i }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% if post.meta.tracklist != blank %}
+        <div class="tracklist">
+          <h3>Tracklist</h3>
+          {{ post.meta.tracklist }}
+        </div>
+      {% endif %}
+
+      {% if post.meta.lineup != blank %}
+        <div class="lineup">
+          <h3>Lineup</h3>
+          {{ post.meta.lineup }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

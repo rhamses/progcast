@@ -1,0 +1,19 @@
+<header>
+  <h1>
+    <a href="{{ site.home_url }}" title="{{ site.title | escape }}" rel="home">
+      Progcast - Sua Dose Semanal de Rock Progressivo
+    </a>
+  </h1>
+  <div id="superBanner" aria-hidden="true"></div>
+</header>
+
+<div class="menuPrincipal cinzaDegradeInverso">
+  {% nav_menu 'primeiro-menu' %}
+  <div id="search">
+    {% include 'parts/searchform' %}
+  </div>
+</div>
+
+{% unless is_single %}
+  <div id="slider"></div>
+{% endunless %}

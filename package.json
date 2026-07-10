@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@edgepress/cli": "file:../../edgepress-cli"
+  }
+}
