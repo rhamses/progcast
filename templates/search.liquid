@@ -1,0 +1,30 @@
+{% layout 'layouts/base' %}
+<div class="bgCinza search">
+  <section class="colConteudo">
+    <h2>
+      {% if search.query != blank %}
+        Resultados para “{{ search.query }}”
+      {% else %}
+        Busca
+      {% endif %}
+    </h2>
+    {% if search.query != blank %}
+      <p>{{ search.total }} resultado{% if search.total != 1 %}s{% endif %}</p>
+    {% endif %}
+
+    {% for item in posts %}
+      {% include 'parts/post-box' %}
+    {% else %}
+      {% if search.query != blank %}
+        <p>Nenhum resultado encontrado.</p>
+      {% else %}
+        <p>Digite um termo no campo de busca acima.</p>
+      {% endif %}
+    {% endfor %}
+
+    {% pagination %}
+  </section>
+  <section class="sidebar">
+    {% include 'parts/sidebar' %}
+  </section>
+</div>

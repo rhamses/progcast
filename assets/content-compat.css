@@ -1,0 +1,359 @@
+/*
+ * Estilos de compatibilidade para conteúdo migrado do WordPress.
+ * Cobre HTML clássico, shortcodes (caption/gallery) e blocos Gutenberg
+ * usados nos posts do Progcast. PowerPress não incluído.
+ */
+
+.entry-content,
+.block-editor-content,
+.postConteudo {
+  overflow-wrap: break-word;
+}
+
+.entry-content::after,
+.block-editor-content::after,
+.postConteudo::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* —— Alinhamento de imagens (clássico) —— */
+
+.entry-content .aligncenter,
+.block-editor-content .aligncenter,
+.postConteudo .aligncenter,
+.aligncenter {
+  clear: both;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.entry-content .alignleft,
+.block-editor-content .alignleft,
+.postConteudo .alignleft,
+.alignleft {
+  float: left;
+  margin: 0.5em 1em 0.5em 0;
+}
+
+.entry-content .alignright,
+.block-editor-content .alignright,
+.postConteudo .alignright,
+.alignright {
+  float: right;
+  margin: 0.5em 0 0.5em 1em;
+}
+
+.entry-content .alignnone,
+.block-editor-content .alignnone,
+.postConteudo .alignnone,
+.alignnone {
+  display: inline-block;
+  margin: 0.5em 0;
+  max-width: 100%;
+  height: auto;
+}
+
+/* —— Tamanhos de imagem —— */
+
+.entry-content img,
+.block-editor-content img,
+.postConteudo img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.size-full,
+img.size-large,
+img.size-medium,
+img.size-thumbnail,
+img.wp-post-image {
+  max-width: 100%;
+  height: auto;
+}
+
+img.wp-smiley {
+  display: inline;
+  border: none;
+  box-shadow: none;
+  height: 1em;
+  margin: 0 0.07em;
+  max-height: 1em;
+  padding: 0;
+  width: auto;
+}
+
+/* —— Legendas [caption] —— */
+
+.wp-caption {
+  margin-bottom: 1em;
+  max-width: 100%;
+}
+
+.wp-caption img {
+  border: 0 none;
+  display: block;
+  height: auto;
+  margin: 0;
+  max-width: 100%;
+  padding: 0;
+}
+
+.wp-caption-text,
+.wp-caption-dd,
+figcaption {
+  font-size: 0.9em;
+  line-height: 1.4;
+  margin: 0.5em 0 0;
+  text-align: center;
+  color: #666;
+}
+
+/* —— Galeria [gallery] —— */
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1em 0;
+  padding: 0;
+}
+
+.gallery-item {
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+.gallery-icon {
+  line-height: 0;
+}
+
+.gallery img {
+  border: 2px solid #aaa;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.gallery-caption {
+  font-size: 0.85em;
+  line-height: 1.3;
+  margin-top: 0.35em;
+}
+
+.gallery-columns-2 .gallery-item { width: calc(50% - 6px); }
+.gallery-columns-3 .gallery-item { width: calc(33.333% - 8px); }
+.gallery-columns-4 .gallery-item { width: calc(25% - 9px); }
+.gallery-columns-5 .gallery-item { width: calc(20% - 10px); }
+.gallery-columns-6 .gallery-item { width: calc(16.666% - 10px); }
+.gallery-columns-7 .gallery-item { width: calc(14.285% - 10px); }
+.gallery-columns-8 .gallery-item { width: calc(12.5% - 11px); }
+.gallery-columns-9 .gallery-item { width: calc(11.111% - 11px); }
+
+/* —— Blocos Gutenberg —— */
+
+.wp-block-image {
+  margin: 1em 0;
+}
+
+.wp-block-image img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.wp-block-image.aligncenter,
+.wp-block-image .aligncenter {
+  text-align: center;
+}
+
+.wp-block-image.aligncenter img,
+.wp-block-image .aligncenter img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wp-block-image figcaption {
+  margin-bottom: 0;
+  margin-top: 0.5em;
+}
+
+.wp-block-quote,
+blockquote.wp-block-quote {
+  border-left: 4px solid #1491cc;
+  margin: 1.25em 0;
+  padding: 0.5em 0 0.5em 1.25em;
+}
+
+.wp-block-quote cite,
+.wp-block-quote footer {
+  display: block;
+  font-size: 0.9em;
+  font-style: normal;
+  margin-top: 0.75em;
+  color: #666;
+}
+
+.wp-block-quote.is-style-large {
+  border: none;
+  padding-left: 0;
+}
+
+.wp-block-quote.is-style-large p {
+  font-size: 1.25em;
+  font-style: italic;
+}
+
+.wp-block-separator {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 2em auto;
+  max-width: 100px;
+}
+
+.wp-block-separator.is-style-wide {
+  max-width: 100%;
+}
+
+.wp-block-separator.is-style-dots {
+  background: none;
+  border: none;
+  height: auto;
+  max-width: none;
+  text-align: center;
+}
+
+.wp-block-separator.is-style-dots::before {
+  color: currentColor;
+  content: "···";
+  font-size: 1.5em;
+  letter-spacing: 1em;
+  padding-left: 1em;
+}
+
+.wp-block-heading {
+  margin: 1em 0 0.5em;
+}
+
+.wp-block-group {
+  margin: 1em 0;
+}
+
+.wp-block-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  margin: 1em 0;
+}
+
+.wp-block-column {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+@media (max-width: 781px) {
+  .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+    flex-basis: 100%;
+  }
+}
+
+.wp-block-spacer {
+  clear: both;
+}
+
+/* —— Embeds (YouTube, Twitter, etc.) —— */
+
+.wp-block-embed {
+  margin: 1em 0;
+}
+
+.wp-block-embed__wrapper {
+  position: relative;
+}
+
+.wp-block-embed iframe,
+.wp-block-embed__wrapper iframe,
+.entry-content iframe,
+.postConteudo iframe {
+  max-width: 100%;
+}
+
+.wp-embed-responsive .wp-block-embed__wrapper::before {
+  content: "";
+  display: block;
+  padding-top: 56.25%;
+}
+
+.wp-embed-responsive .wp-block-embed__wrapper iframe {
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.wp-block-embed-twitter .twitter-tweet {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* —— Botões Gutenberg —— */
+
+.wp-block-button {
+  margin: 1em 0;
+}
+
+.wp-block-button__link {
+  background-color: #1491cc;
+  border-radius: 2px;
+  color: #fff;
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.6em 1.2em;
+  text-decoration: none;
+}
+
+.wp-block-button__link:hover {
+  background-color: #0d7ab0;
+  text-decoration: none;
+}
+
+/* —— Listas e parágrafos no conteúdo —— */
+
+.entry-content ul,
+.entry-content ol,
+.block-editor-content ul,
+.block-editor-content ol,
+.postConteudo ul,
+.postConteudo ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+
+.entry-content ul li,
+.block-editor-content ul li,
+.postConteudo ul li {
+  list-style-type: disc;
+}
+
+.entry-content ol li,
+.block-editor-content ol li,
+.postConteudo ol li {
+  list-style-type: decimal;
+}
+
+.entry-content p,
+.block-editor-content p,
+.postConteudo p {
+  margin: 0.75em 0;
+}
+
+/* —— Colagem Word / editores antigos —— */
+
+.MsoNormal {
+  margin: 0.75em 0;
+}

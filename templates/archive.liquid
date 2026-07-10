@@ -1,0 +1,14 @@
+{% layout 'layouts/base' %}
+<div class="bgCinza">
+  <section class="colConteudo">
+    {% for item in posts %}
+      {% include 'parts/post-box' %}
+    {% else %}
+      <p>Nenhum conteúdo neste arquivo.</p>
+    {% endfor %}
+    {% pagination %}
+  </section>
+  <section class="sidebar">
+    {% include 'parts/sidebar' %}
+  </section>
+</div>
